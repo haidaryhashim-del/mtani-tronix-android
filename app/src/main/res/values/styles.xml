@@ -1,6 +1,6 @@
 
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
+
     <style name="AppTheme" parent="Theme.MaterialComponents.Light.NoActionBar">
         <item name="colorPrimary">#1A237E</item>
         <item name="colorPrimaryVariant">#303F9F</item>
@@ -15,4 +15,5 @@
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">50%</item>
     </style>
+
 </resources>
