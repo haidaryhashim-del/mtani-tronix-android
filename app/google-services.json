@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "844644344625",
+    "project_id": "mtani-tronix",
+    "storage_bucket": "mtani-tronix.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:844644344625:android:891e67aebc5d30f28f4610",
+        "android_client_info": {
+          "package_name": "com.mtani.tronix"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyALWXFf2GWzlTbwNNnBYxz2p0TGMWj-dmc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:844644344625:android:fa296947020354c28f4610",
+        "android_client_info": {
+          "package_name": "com.mtanitronix.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyALWXFf2GWzlTbwNNnBYxz2p0TGMWj-dmc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
