@@ -34,7 +34,7 @@
                     android:layout_centerVertical="true"
                     android:scaleType="centerCrop"
                     app:shapeAppearanceOverlay="@style/CircleImage"
-                    android:src="@drawable/admin_profile_photo"
+                    android:src="@drawable/mtani_logo""
                     android:background="#E0E0E0" />
 
                 <LinearLayout
