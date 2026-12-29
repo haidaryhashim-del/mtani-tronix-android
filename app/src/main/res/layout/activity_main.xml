@@ -4,13 +4,13 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FAFAFC">
+    android:background="#F4F6FA">
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:clipToPadding="false"
-        android:paddingBottom="24dp">
+        android:fillViewport="true"
+        android:clipToPadding="false">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -18,11 +18,11 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- HEADER -->
+            <!-- STORE HEADER -->
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="64dp"
-                android:layout_marginBottom="16dp">
+                android:layout_marginBottom="18dp">
 
                 <ImageView
                     android:id="@+id/imgAdminProfile"
@@ -30,91 +30,154 @@
                     android:layout_height="48dp"
                     android:layout_alignParentStart="true"
                     android:layout_centerVertical="true"
-                    android:background="#E0E0E0"
-                    android:contentDescription="MTANI TRONIX Logo"
+                    android:src="@drawable/mtani_logo"
                     android:scaleType="fitCenter"
-                    android:src="@drawable/mtani_logo" />
+                    android:contentDescription="MTANI TRONIX logo"/>
 
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_centerVertical="true"
                     android:layout_toEndOf="@id/imgAdminProfile"
-                    android:layout_marginStart="12dp"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="10dp"
                     android:orientation="vertical">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="MTANI TRONIX"
-                        android:textColor="#1A237E"
+                        android:textColor="#142653"
                         android:textSize="18sp"
-                        android:textStyle="bold" />
+                        android:textStyle="bold"/>
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Electronics Store"
-                        android:textColor="#666666"
-                        android:textSize="12sp" />
+                        android:text="Electronics • Tanzania"
+                        android:textColor="#78839A"
+                        android:textSize="11sp"/>
                 </LinearLayout>
 
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentEnd="true"
+                <ImageView
+                    android:id="@+id/btnSearch"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:layout_toStartOf="@+id/btnCart"
                     android:layout_centerVertical="true"
-                    android:gravity="center"
-                    android:orientation="horizontal">
+                    android:layout_marginEnd="18dp"
+                    android:src="@android:drawable/ic_menu_search"
+                    android:tint="#142653"
+                    android:contentDescription="Search"/>
+
+                <FrameLayout
+                    android:id="@+id/btnCart"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true">
 
                     <ImageView
-                        android:id="@+id/btnSearch"
                         android:layout_width="28dp"
                         android:layout_height="28dp"
-                        android:layout_marginEnd="16dp"
-                        android:contentDescription="Search"
-                        android:src="@android:drawable/ic_menu_search"
-                        android:tint="#1A237E" />
+                        android:layout_gravity="center"
+                        android:src="@android:drawable/ic_input_add"
+                        android:tint="#142653"
+                        android:contentDescription="Shopping cart"/>
 
-                    <FrameLayout
-                        android:id="@+id/btnCart"
-                        android:layout_width="32dp"
-                        android:layout_height="32dp">
-
-                        <ImageView
-                            android:layout_width="28dp"
-                            android:layout_height="28dp"
-                            android:contentDescription="Shopping cart"
-                            android:src="@android:drawable/ic_input_add"
-                            android:tint="#1A237E" />
-
-                        <TextView
-                            android:id="@+id/txtCartBadge"
-                            android:layout_width="16dp"
-                            android:layout_height="16dp"
-                            android:layout_gravity="top|end"
-                            android:background="@android:color/holo_red_dark"
-                            android:gravity="center"
-                            android:text="0"
-                            android:textColor="#FFFFFF"
-                            android:textSize="10sp"
-                            android:textStyle="bold" />
-                    </FrameLayout>
-                </LinearLayout>
+                    <TextView
+                        android:id="@+id/txtCartBadge"
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:layout_gravity="top|end"
+                        android:background="@android:color/holo_red_dark"
+                        android:gravity="center"
+                        android:text="0"
+                        android:textColor="#FFFFFF"
+                        android:textSize="10sp"/>
+                </FrameLayout>
             </RelativeLayout>
+
+            <!-- WELCOME -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Welcome to MTANI TRONIX"
+                android:textColor="#142653"
+                android:textSize="21sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="16dp"
+                android:text="Discover quality electronics at great prices."
+                android:textColor="#78839A"
+                android:textSize="13sp"/>
+
+            <!-- PROMOTION -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="170dp"
+                android:layout_marginBottom="20dp"
+                app:cardBackgroundColor="#142653"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="4dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="SPECIAL OFFERS"
+                        android:textColor="#F5C45E"
+                        android:textSize="12sp"
+                        android:textStyle="bold"/>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Upgrade Your Home"
+                        android:textColor="#FFFFFF"
+                        android:textSize="23sp"
+                        android:textStyle="bold"/>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="Smart TVs • Home Theatre • Appliances"
+                        android:textColor="#DCE4F5"
+                        android:textSize="12sp"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="MTANI TRONIX ndio Rafiki wa Pesa Yako"
+                        android:textColor="#F5C45E"
+                        android:textSize="11sp"
+                        android:textStyle="bold"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
             <!-- ADD PRODUCT -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/btnAddPostProduct"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
+                android:layout_marginBottom="20dp"
                 android:clickable="true"
                 android:focusable="true"
                 app:cardBackgroundColor="#FFFFFF"
-                app:cardCornerRadius="12dp"
-                app:cardElevation="3dp"
-                app:strokeColor="#E0E4F5"
+                app:cardCornerRadius="14dp"
+                app:strokeColor="#E0E6F0"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -122,14 +185,17 @@
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:padding="16dp">
+                    android:padding="14dp">
 
-                    <ImageView
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:contentDescription="Add product"
-                        android:src="@android:drawable/ic_menu_add"
-                        android:tint="#1A237E" />
+                    <TextView
+                        android:layout_width="42dp"
+                        android:layout_height="42dp"
+                        android:background="#EAF0FF"
+                        android:gravity="center"
+                        android:text="+"
+                        android:textColor="#142653"
+                        android:textSize="27sp"
+                        android:textStyle="bold"/>
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -141,36 +207,36 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="+ Add Post / Product"
-                            android:textColor="#1A237E"
-                            android:textSize="16sp"
-                            android:textStyle="bold" />
+                            android:text="Manage Your Products"
+                            android:textColor="#142653"
+                            android:textStyle="bold"
+                            android:textSize="14sp"/>
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Manage products and store updates"
-                            android:textColor="#757575"
-                            android:textSize="12sp" />
+                            android:text="Add products and store updates"
+                            android:textColor="#78839A"
+                            android:textSize="11sp"/>
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <!-- CATEGORIES -->
             <TextView
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
                 android:text="Shop by Category"
-                android:textColor="#212121"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                android:textColor="#142653"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="10dp"/>
 
             <HorizontalScrollView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="18dp"
-                android:scrollbars="none">
+                android:scrollbars="none"
+                android:layout_marginBottom="20dp">
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -180,178 +246,229 @@
                     <Button
                         android:id="@+id/btnCategoryAll"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_height="44dp"
                         android:text="All Products"
-                        android:textColor="#1A237E" />
+                        android:textColor="#FFFFFF"
+                        android:backgroundTint="#142653"/>
 
                     <Button
                         android:id="@+id/btnCategoryTV"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Smart TVs" />
+                        android:layout_height="44dp"
+                        android:text="Smart TVs"
+                        android:backgroundTint="#FFFFFF"
+                        android:textColor="#142653"/>
 
                     <Button
                         android:id="@+id/btnCategoryTheatre"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Home Theatre" />
+                        android:layout_height="44dp"
+                        android:text="Home Theatre"
+                        android:backgroundTint="#FFFFFF"
+                        android:textColor="#142653"/>
 
                     <Button
                         android:id="@+id/btnCategoryAppliances"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Home Appliances" />
+                        android:layout_height="44dp"
+                        android:text="Appliances"
+                        android:backgroundTint="#FFFFFF"
+                        android:textColor="#142653"/>
 
                     <Button
                         android:id="@+id/btnCategoryAccessories"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Phone Accessories" />
+                        android:layout_height="44dp"
+                        android:text="Phone Accessories"
+                        android:backgroundTint="#FFFFFF"
+                        android:textColor="#142653"/>
                 </LinearLayout>
             </HorizontalScrollView>
 
-            <!-- PRODUCTS TITLE -->
+            <!-- PRODUCTS -->
             <TextView
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="10dp"
                 android:text="Featured Products"
-                android:textColor="#212121"
+                android:textColor="#142653"
                 android:textSize="18sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                android:layout_marginBottom="10dp"/>
 
-            <!-- PRODUCT GRID -->
             <GridLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="20dp"
-                android:columnCount="2">
+                android:columnCount="2"
+                android:layout_marginBottom="20dp">
 
-                <!-- PRODUCT 1 -->
+                <!-- PRODUCT ONE -->
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_columnWeight="1"
-                    android:layout_margin="4dp"
+                    android:layout_margin="5dp"
+                    app:cardCornerRadius="14dp"
                     app:cardBackgroundColor="#FFFFFF"
-                    app:cardCornerRadius="10dp"
                     app:cardElevation="2dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:padding="8dp">
+                        android:padding="10dp">
 
                         <ImageView
                             android:layout_width="match_parent"
-                            android:layout_height="110dp"
-                            android:contentDescription="Speaker"
+                            android:layout_height="125dp"
                             android:scaleType="fitCenter"
-                            android:src="@android:drawable/ic_menu_report_image" />
+                            android:src="@android:drawable/ic_menu_report_image"
+                            android:contentDescription="Speaker product photo"/>
 
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="8dp"
-                            android:maxLines="2"
+                            android:layout_marginTop="10dp"
                             android:text="SolarMax SP-858 Speaker"
-                            android:textColor="#212121"
+                            android:textColor="#142653"
                             android:textSize="13sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            android:maxLines="2"/>
 
                         <TextView
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="5dp"
+                            android:layout_marginTop="6dp"
                             android:text="TSh 120,000"
-                            android:textColor="#1A237E"
-                            android:textStyle="bold" />
+                            android:textColor="#D49B25"
+                            android:textSize="15sp"
+                            android:textStyle="bold"/>
 
                         <Button
                             android:id="@+id/btnOrderProduct1"
                             android:layout_width="match_parent"
-                            android:layout_height="42dp"
+                            android:layout_height="44dp"
                             android:layout_marginTop="8dp"
-                            android:backgroundTint="#1A237E"
                             android:text="Order Now"
                             android:textColor="#FFFFFF"
-                            android:textSize="11sp" />
+                            android:backgroundTint="#142653"/>
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
-                <!-- PRODUCT 2 -->
+                <!-- PRODUCT TWO -->
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_columnWeight="1"
-                    android:layout_margin="4dp"
+                    android:layout_margin="5dp"
+                    app:cardCornerRadius="14dp"
                     app:cardBackgroundColor="#FFFFFF"
-                    app:cardCornerRadius="10dp"
                     app:cardElevation="2dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:padding="8dp">
+                        android:padding="10dp">
 
                         <ImageView
                             android:layout_width="match_parent"
-                            android:layout_height="110dp"
-                            android:contentDescription="Blender"
+                            android:layout_height="125dp"
                             android:scaleType="fitCenter"
-                            android:src="@android:drawable/ic_menu_report_image" />
+                            android:src="@android:drawable/ic_menu_report_image"
+                            android:contentDescription="Blender product photo"/>
 
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="8dp"
-                            android:maxLines="2"
+                            android:layout_marginTop="10dp"
                             android:text="Silver Crest Blender"
-                            android:textColor="#212121"
+                            android:textColor="#142653"
                             android:textSize="13sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            android:maxLines="2"/>
 
                         <TextView
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="5dp"
+                            android:layout_marginTop="6dp"
                             android:text="TSh 45,000"
-                            android:textColor="#1A237E"
-                            android:textStyle="bold" />
+                            android:textColor="#D49B25"
+                            android:textSize="15sp"
+                            android:textStyle="bold"/>
 
                         <Button
                             android:id="@+id/btnOrderProduct2"
                             android:layout_width="match_parent"
-                            android:layout_height="42dp"
+                            android:layout_height="44dp"
                             android:layout_marginTop="8dp"
-                            android:backgroundTint="#1A237E"
                             android:text="Order Now"
                             android:textColor="#FFFFFF"
-                            android:textSize="11sp" />
+                            android:backgroundTint="#142653"/>
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
             </GridLayout>
 
             <!-- CUSTOMER REVIEWS -->
             <TextView
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:text="Customer Opinions &amp; Reviews"
-                android:textColor="#212121"
-                android:textSize="16sp"
-                android:textStyle="bold" />
+                android:text="Customer Reviews"
+                android:textColor="#142653"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="10dp"/>
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
-                app:cardBackgroundColor="#FFFFFF"
-                app:cardCornerRadius="10dp"
-                app:strokeColor="#E0E4F5"
-                app:strokeWidth="1dp">
+                android:layout_marginBottom="20dp"
+                app:cardCornerRadius="14dp"
+                app:cardBackgroundColor="#FFFFFF">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <EditText
+                        android:id="@+id/etCustomerOpinion"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="90dp"
+                        android:gravity="top"
+                        android:hint="Tell us about your experience..."
+                        android:inputType="textMultiLine"
+                        android:padding="12dp"
+                        android:textSize="14sp"/>
+
+                    <Button
+                        android:id="@+id/btnSubmitReview"
+                        android:layout_width="wrap_content"
+                        android:layout_height="44dp"
+                        android:layout_gravity="end"
+                        android:text="Submit Review"
+                        android:textColor="#FFFFFF"
+                        android:backgroundTint="#142653"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- CONTACT -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="We're Here to Help"
+                android:textColor="#142653"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="10dp"/>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp"
+                app:cardCornerRadius="14dp"
+                app:cardBackgroundColor="#FFFFFF">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -360,106 +477,52 @@
                     android:padding="12dp">
 
                     <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Customer feedback"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
-
-                    <EditText
-                        android:id="@+id/etCustomerOpinion"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:minHeight="48dp"
-                        android:hint="Write your review or opinion..."
-                        android:inputType="textMultiLine"
-                        android:padding="8dp"
-                        android:textSize="13sp" />
-
-                    <Button
-                        android:id="@+id/btnSubmitReview"
-                        android:layout_width="wrap_content"
-                        android:layout_height="40dp"
-                        android:layout_gravity="end"
-                        android:layout_marginTop="6dp"
-                        android:text="Submit Review"
-                        android:textSize="11sp" />
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <!-- CONTACTS -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"
-                android:text="Contact MTANI TRONIX"
-                android:textColor="#212121"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="24dp"
-                app:cardBackgroundColor="#FFFFFF"
-                app:cardCornerRadius="10dp"
-                app:strokeColor="#E0E4F5"
-                app:strokeWidth="1dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="14dp">
-
-                    <TextView
                         android:id="@+id/btnCallPhone"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:padding="10dp"
+                        android:padding="12dp"
                         android:text="Call: 0693132937"
-                        android:textColor="#1A237E"
-                        android:textSize="14sp" />
+                        android:textColor="#142653"
+                        android:textSize="14sp"/>
 
                     <TextView
                         android:id="@+id/btnWhatsApp"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:padding="10dp"
+                        android:padding="12dp"
                         android:text="WhatsApp: 0693132937"
-                        android:textColor="#25D366"
-                        android:textSize="14sp" />
+                        android:textColor="#168B50"
+                        android:textSize="14sp"/>
 
                     <TextView
                         android:id="@+id/btnWhatsAppGroup"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:padding="10dp"
+                        android:padding="12dp"
                         android:text="Join WhatsApp Group"
-                        android:textColor="#075E54"
-                        android:textSize="14sp" />
+                        android:textColor="#168B50"
+                        android:textSize="14sp"/>
 
                     <TextView
                         android:id="@+id/btnInstagram"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:padding="10dp"
+                        android:padding="12dp"
                         android:text="Instagram: @mtanitronix"
-                        android:textColor="#E1306C"
-                        android:textSize="14sp" />
+                        android:textColor="#C13584"
+                        android:textSize="14sp"/>
 
                     <TextView
                         android:id="@+id/btnTikTok"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:padding="10dp"
+                        android:padding="12dp"
                         android:text="TikTok: @mtani_electronics"
-                        android:textColor="#000000"
-                        android:textSize="14sp" />
+                        android:textColor="#142653"
+                        android:textSize="14sp"/>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
-
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
