@@ -1,3 +1,4 @@
+
 package com.mtani.tronix
 
 import android.content.Intent
@@ -11,55 +12,119 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
 
+    private val phoneNumber = "255693132937"
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Add Post & Product Button
+        // Add Product / Post
         binding.btnAddPostProduct.setOnClickListener {
-            Toast.makeText(this, "Opening Add New Product / Post dialog...", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                this,
+                "Product management coming next!",
+                Toast.LENGTH_SHORT
+            ).show()
         }
 
-        // Call Phone Link
+        // Product 1 ordering
+        binding.btnOrderProduct1.setOnClickListener {
+            orderProduct(
+                "SolarMax SP-858 Speaker",
+                "TSh 120,000"
+            )
+        }
+
+        // Product 2 ordering
+        binding.btnOrderProduct2.setOnClickListener {
+            orderProduct(
+                "Silver Crest Blender",
+                "TSh 45,000"
+            )
+        }
+
+        // Phone call
         binding.btnCallPhone.setOnClickListener {
-            val intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:0693132937"))
-            startActivity(intent)
+            openLink("tel:0693132937")
         }
 
-        // WhatsApp Link
+        // WhatsApp
         binding.btnWhatsApp.setOnClickListener {
-            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://wa.me/255693132937"))
-            startActivity(intent)
+            openLink("https://wa.me/$phoneNumber")
         }
 
         // WhatsApp Group
         binding.btnWhatsAppGroup.setOnClickListener {
-            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://chat.whatsapp.com/LD5dconHCIDBMyfdQYBrrL"))
-            startActivity(intent)
+            openLink(
+                "https://chat.whatsapp.com/LD5dconHCIDBMyfdQYBrrL"
+            )
         }
 
-        // Instagram Link
+        // Instagram
         binding.btnInstagram.setOnClickListener {
-            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.instagram.com/mtanitronix"))
-            startActivity(intent)
+            openLink("https://www.instagram.com/mtanitronix")
         }
 
-        // TikTok Link
+        // TikTok
         binding.btnTikTok.setOnClickListener {
-            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://www.tiktok.com/@mtani_electronics"))
-            startActivity(intent)
+            openLink("https://www.tiktok.com/@mtani_electronics")
         }
 
-        // Customer opinion submit
+        // Customer reviews
         binding.btnSubmitReview.setOnClickListener {
-            val review = binding.etCustomerOpinion.text.toString()
+            val review = binding.etCustomerOpinion.text
+                .toString().trim()
+
             if (review.isNotEmpty()) {
-                Toast.makeText(this, "Review submitted! Thank you.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    this,
+                    "Thank you for your review!",
+                    Toast.LENGTH_SHORT
+                ).show()
+
                 binding.etCustomerOpinion.text.clear()
             } else {
-                Toast.makeText(this, "Please write a review first", Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    this,
+                    "Please write a review first",
+                    Toast.LENGTH_SHORT
+                ).show()
             }
+        }
+    }
+
+    // Send selected product to WhatsApp
+    private fun orderProduct(name: String, price: String) {
+
+        val message = """
+            Hello MTANI TRONIX!
+            
+            I would like to order:
+            
+            Product: $name
+            Price: $price
+            
+            Please provide more details.
+        """.trimIndent()
+
+        val url = "https://wa.me/$phoneNumber?text=${Uri.encode(message)}"
+
+        openLink(url)
+    }
+
+    // Open external links safely
+    private fun openLink(url: String) {
+        try {
+            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+            startActivity(intent)
+        } catch (e: Exception) {
+            Toast.makeText(
+                this,
+                "Unable to open this link",
+                Toast.LENGTH_SHORT
+            ).show()
         }
     }
 }
